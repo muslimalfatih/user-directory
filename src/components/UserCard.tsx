@@ -1,6 +1,5 @@
 import type { User } from '@/types/user';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Mail, Phone, Globe, MapPin, Building } from 'lucide-react';
 
 interface UserCardProps {
@@ -19,9 +18,6 @@ export function UserCard({ user }: UserCardProps) {
           <CardTitle className="text-lg font-semibold text-foreground truncate">
             {user.name}
           </CardTitle>
-          <Badge variant="secondary" className="text-xs font-medium ml-2 flex-shrink-0">
-            @{user.username}
-          </Badge>
         </div>
       </CardHeader>
       

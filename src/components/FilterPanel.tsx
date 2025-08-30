@@ -1,11 +1,11 @@
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
 } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Search, Filter, X, Users } from 'lucide-react';
@@ -42,15 +42,14 @@ export function FilterPanel({
 
   return (
     <Card className="mb-6 border-border/50">
-      <CardHeader className="pb-4">
+      <CardHeader className="pb-0">
         <CardTitle className="flex items-center gap-2 text-xl">
           <Filter className="h-5 w-5 text-primary" />
           Filter Users
         </CardTitle>
       </CardHeader>
-      
+
       <CardContent className="space-y-4">
-        {/* Search Input */}
         <div className="relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
@@ -60,41 +59,50 @@ export function FilterPanel({
             className="pl-10 h-10"
           />
         </div>
-        
+
         {/* Filter Dropdowns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Select value={selectedCity} onValueChange={onCityChange}>
+        <div className="flex flex-row space-x-2">
+          <Select
+            value={selectedCity === "" ? "all" : selectedCity}
+            onValueChange={(value) => onCityChange(value === "all" ? "" : value)}
+            defaultValue="all"
+          >
             <SelectTrigger className="h-10">
               <SelectValue placeholder="All cities" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All cities</SelectItem>
-              {cityOptions.map(city => (
-                <SelectItem key={city} value={city}>
-                  {city}
-                </SelectItem>
-              ))}
+              <SelectItem value="all">All cities</SelectItem>
+              {Array.isArray(cityOptions) && cityOptions.length > 0 ?
+                cityOptions.map(city => (
+                  <SelectItem key={city} value={city}>
+                    {city}
+                  </SelectItem>
+                )) : null}
             </SelectContent>
           </Select>
-          
-          <Select value={selectedCompany} onValueChange={onCompanyChange}>
+
+          <Select
+            value={selectedCompany === "" ? "all" : selectedCompany}
+            onValueChange={(value) => onCompanyChange(value === "all" ? "" : value)}
+            defaultValue="all"
+          >
             <SelectTrigger className="h-10">
               <SelectValue placeholder="All companies" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All companies</SelectItem>
-              {companyOptions.map(company => (
-                <SelectItem key={company} value={company}>
-                  <span className="truncate" title={company}>
-                    {company}
-                  </span>
-                </SelectItem>
-              ))}
+              <SelectItem value="all">All companies</SelectItem>
+              {Array.isArray(companyOptions) && companyOptions.length > 0 ?
+                companyOptions.map(company => (
+                  <SelectItem key={company} value={company}>
+                    <span className="truncate" title={company}>
+                      {company}
+                    </span>
+                  </SelectItem>
+                )) : null}
             </SelectContent>
           </Select>
         </div>
-        
-        {/* Results Summary and Clear Button */}
+
         <div className="flex items-center justify-between pt-2 border-t border-border/50">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Users className="h-4 w-4" />
@@ -111,11 +119,11 @@ export function FilterPanel({
               )}
             </span>
           </div>
-          
+
           {hasActiveFilters && (
-            <Button 
-              variant="outline" 
-              size="sm" 
+            <Button
+              variant="outline"
+              size="sm"
               onClick={onClearFilters}
               className="flex items-center gap-2 h-8 text-xs"
             >
